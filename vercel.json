@@ -2,8 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
-      "src": "^/(https?://[^?]+)$",
-      "dest": "/api/index.js?target=$1"
+      "src": "^/https:/(.*)$",
+      "dest": "/api/index.js?protocol=https&target=$1"
+    },
+    {
+      "src": "^/http:/(.*)$",
+      "dest": "/api/index.js?protocol=http&target=$1"
     }
   ]
 }
