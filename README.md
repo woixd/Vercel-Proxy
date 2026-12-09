@@ -10,7 +10,7 @@ This is a lightweight proxy service based on Vercel, which can be used to bypass
 ## ✨ Features
 
 - ✅ Supports proxying requests for web pages / APIs / any URLs  
-- ✅ Simple URL format: `/https://example.com`  
+- ✅ Simple URL format: `/?url=https://example.com`  
 - ✅ Automatically forwards content-type  
 - ✅ No server required, deploy directly on Vercel  
 - ✅ Supports up to 100MB by default (Vercel limitation)  
@@ -32,7 +32,7 @@ Click the button below to automatically deploy to your Vercel account:
 Once deployed, you can access the proxy interface using the following format:
 
 ```
-https://your-vercel-app.vercel.app/https://example.com
+https://your-vercel-app.vercel.app/?url=https://example.com
 ```
 
 Replace `https://example.com` with the URL you want to request. It supports common APIs, web pages, JSON, and other resources.
@@ -40,7 +40,7 @@ Replace `https://example.com` with the URL you want to request. It supports comm
 ### Example:
 
 ```
-https://your-vercel-app.vercel.app/https://api.github.com
+https://your-vercel-app.vercel.app/?url=https://api.github.com
 ```
 
 ---
