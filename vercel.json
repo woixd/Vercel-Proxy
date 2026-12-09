@@ -1,9 +1,10 @@
+
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
-      "src": "/",
-      "dest": "api/index.js"
+      "src": "^/(https?://[^?]+)$",
+      "dest": "/api/index.js?target=$1"
     }
   ]
 }
