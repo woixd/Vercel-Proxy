@@ -33,7 +33,7 @@
 部署完成后，即可通过以下格式访问代理接口：
 
 ```
-https://your-vercel-app.vercel.app/?url=https://example.com
+https://your-vercel-app.vercel.app/https://example.com
 ```
 
 将 `https://example.com` 替换为你想要请求的地址即可。支持常见 API、网页、JSON 等资源。
@@ -41,7 +41,7 @@ https://your-vercel-app.vercel.app/?url=https://example.com
 ### 示例：
 
 ```
-https://your-vercel-app.vercel.app/?url=https://api.github.com
+https://your-vercel-app.vercel.app/https://api.github.com
 ```
 
 
