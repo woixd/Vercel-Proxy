@@ -11,7 +11,7 @@
 ## ✨ 功能特点
 
 - ✅ 支持网页 / API / 任意 URL 的代理请求
-- ✅ 简洁 URL 格式：`/?url=https://example.com`
+- ✅ 简洁 URL 格式：`/https://example.com`
 - ✅ 自动转发内容类型（Content-Type）
 - ✅ 无需服务器，部署在 Vercel 即可
 - ✅ 默认支持最大 100MB（Vercel限制）
