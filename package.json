@@ -1,7 +1,9 @@
+
 {
   "name": "vercel-proxy",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "private": true,
   "dependencies": {
-    "node-fetch": "^2.6.7"
+    "node-fetch": "^2.7.0"
   }
 }
