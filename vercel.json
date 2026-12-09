@@ -1,13 +1,9 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
   "routes": [
     {
-      "src": "^/https:/(.*)$",
-      "dest": "/api/index.js?protocol=https&target=$1"
-    },
-    {
-      "src": "^/http:/(.*)$",
-      "dest": "/api/index.js?protocol=http&target=$1"
+      "src": "/",
+      "dest": "api/index.js"
     }
   ]
 }
