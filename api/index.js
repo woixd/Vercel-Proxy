@@ -1,84 +1,24 @@
 const fetch = require('node-fetch');
 
+/**
+ * 通用代理接口：支持 API、网页等请求转发
+ * 使用方式：https://your-vercel-app.vercel.app/?url=https://example.com
+ */
 module.exports = async (req, res) => {
-  const protocol = req.query.protocol;
-  const target = req.query.target;
+  const targetUrl = req.query.url;
 
-  if (!['http', 'https'].includes(protocol)) {
-    return res.status(400).send('Invalid protocol.');
-  }
-
-  if (!target || typeof target !== 'string') {
-    return res.status(400).send('Missing target URL.');
-  }
-
-  let targetUrl;
-
-  try {
-    // Vercel 会将路径中的 https:// 规范化为 https:/
-    // 因此在这里重新补回 //
-    targetUrl = new URL(`${protocol}://${target}`);
-
-    if (targetUrl.username || targetUrl.password) {
-      return res.status(400).send('URL credentials are not supported.');
-    }
-
-    // 转发用户附加的查询参数
-    for (const [key, value] of Object.entries(req.query)) {
-      if (['protocol', 'target'].includes(key)) continue;
-
-      if (Array.isArray(value)) {
-        value.forEach(item => targetUrl.searchParams.append(key, item));
-      } else if (typeof value === 'string') {
-        targetUrl.searchParams.append(key, value);
-      }
-    }
-  } catch (error) {
-    return res.status(400).send('Invalid target URL.');
+  if (!targetUrl) {
+    res.status(400).send('Missing url parameter');
+    return;
   }
 
   try {
-    const response = await fetch(targetUrl.toString(), {
-      method: 'GET',
-      redirect: 'follow',
-      headers: {
-        'User-Agent': req.headers['user-agent'] || 'Vercel-Proxy/2.0',
-        'Accept': req.headers.accept || '*/*',
-        'Accept-Language': req.headers['accept-language'] || '*'
-      },
-      timeout: 25000
-    });
+    const response = await fetch(targetUrl);
+    const data = await response.text();
 
-    const contentType = response.headers.get('content-type');
-
-    if (contentType) {
-      res.setHeader('Content-Type', contentType);
-    }
-
-    res.setHeader(
-      'Cache-Control',
-      'no-store, no-cache, must-revalidate'
-    );
-
-    res.statusCode = response.status;
-
-    response.body.pipe(res);
-
-    response.body.on('error', error => {
-      console.error(error);
-
-      if (!res.headersSent) {
-        res.status(502).send('Upstream response error.');
-      } else {
-        res.destroy(error);
-      }
-    });
-
-  } catch (error) {
-    console.error('Proxy error:', error);
-
-    if (!res.headersSent) {
-      res.status(502).send('Proxy request failed.');
-    }
+    res.setHeader('Content-Type', response.headers.get('content-type') || 'text/plain');
+    res.status(200).send(data);
+  } catch (err) {
+    res.status(500).send('Error fetching URL: ' + err.message);
   }
 };
